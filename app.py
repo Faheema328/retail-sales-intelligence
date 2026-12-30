@@ -47,8 +47,8 @@ st.markdown(
 
     /* Sidebar Styling */
     section[data-testid="stSidebar"] {
-        min-width: 280px !important;
-        width: 280px !important;
+        min-width: 300px !important;
+        width: 300px !important;
         background: #202124 !important;
         border-right: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -113,7 +113,10 @@ st.markdown(
     p, span, label {
         color: #D4D4D8;
     }
-    section[data-testid="stSidebar"] h1,
+    section[data-testid="stSidebar"] h1 {
+        font-size: 1.45rem !important;
+        margin-bottom: 0.15rem !important;
+    }
     section[data-testid="stSidebar"] h2,
     section[data-testid="stSidebar"] h3 {
         color: #C084FC !important;
@@ -274,7 +277,7 @@ st.markdown(
         background-color: rgba(192, 132, 252, 0.16);
         transition: background-color 0.18s ease;
     }
-div[data-testid=stTabs]{display:block;} div[data-testid=stTabs] div[role=tablist]{position:fixed;top:145px;left:16px;width:248px;z-index:1000000 !important;display:flex;flex-direction:column;gap:0.35rem;background:#202124;padding:0.5rem;border-radius:12px;border:1px solid rgba(192,132,252,0.35);box-shadow:0 10px 28px rgba(0,0,0,0.75);} div[data-testid=stTabs] button[role=tab]{width:100%;justify-content:flex-start;text-align:left;background:#28292d;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.65rem 0.9rem;color:#f5f5f5;font-size:0.95rem;font-weight:500;transition:all 0.2s ease;} div[data-testid=stTabs] button[role=tab]:hover{background:linear-gradient(90deg,rgba(168,85,247,0.22),rgba(236,72,153,0.22));border-color:rgba(236,72,153,0.55);transform:translateX(3px);} div[data-testid=stTabs] button[role=tab][aria-selected=true]{background:linear-gradient(90deg,rgba(168,85,247,0.48),rgba(236,72,153,0.48));border:1.5px solid #ec4899;box-shadow:0 0 14px rgba(236,72,153,0.30);color:#ffffff;font-weight:700;} div[data-testid=stTabs] div[role=tabpanel]{flex:1;min-width:0;}
+div[data-testid=stTabs]{display:block;} div[data-testid=stTabs] div[role=tablist]{position:fixed;top:165px;left:16px;width:268px;z-index:1000000 !important;display:flex;flex-direction:column;gap:0.30rem;background:#202124;padding:0.45rem;border-radius:12px;border:1px solid rgba(192,132,252,0.35);box-shadow:0 10px 28px rgba(0,0,0,0.75);} div[data-testid=stTabs] button[role=tab]{width:100%;justify-content:flex-start;text-align:left;background:#28292d;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.65rem 0.9rem;color:#f5f5f5;font-size:0.95rem;font-weight:500;transition:all 0.2s ease;} div[data-testid=stTabs] button[role=tab]:hover{background:linear-gradient(90deg,rgba(168,85,247,0.22),rgba(236,72,153,0.22));border-color:rgba(236,72,153,0.55);transform:translateX(3px);} div[data-testid=stTabs] button[role=tab][aria-selected=true]{background:linear-gradient(90deg,rgba(168,85,247,0.48),rgba(236,72,153,0.48));border:1.5px solid #ec4899;box-shadow:0 0 14px rgba(236,72,153,0.30);color:#ffffff;font-weight:700;} div[data-testid=stTabs] div[role=tabpanel]{flex:1;min-width:0;}
     </style>
     """,
     unsafe_allow_html=True,
@@ -503,7 +506,7 @@ except Exception as exc:
 st.sidebar.title("📊 Retail Intelligence")
 st.sidebar.caption("PDS Engineering Project")
 st.sidebar.divider()
-st.sidebar.markdown("<div style='height: 390px;'></div>", unsafe_allow_html=True)
+st.sidebar.markdown("<div style='height: 340px;'></div>", unsafe_allow_html=True)
 
 MODULES = [
     "📊 1. Executive Dashboard",
@@ -519,7 +522,7 @@ MODULES = [
 # Tabs navigation
 
 st.sidebar.divider()
-with st.sidebar.container(height=280):
+with st.sidebar.container(height=240):
     st.subheader("Interactive Filters")
 
     min_date, max_date, all_countries = get_sales_metadata(sales_df)
