@@ -52,6 +52,9 @@ st.markdown(
         background: #202124 !important;
         border-right: 1px solid rgba(255, 255, 255, 0.08);
     }
+    section[data-testid="stSidebar"] > div {
+        overflow: hidden !important;
+    }
     section[data-testid="stSidebar"] * {
         color: #f5f5f5 !important;
     }
@@ -271,7 +274,7 @@ st.markdown(
         background-color: rgba(192, 132, 252, 0.16);
         transition: background-color 0.18s ease;
     }
-div[data-testid=stTabs]{display:block;} div[data-testid=stTabs] div[role=tablist]{position:fixed;top:145px;left:16px;width:248px;z-index:1000000 !important;display:flex;flex-direction:column;gap:0.35rem;background:#202124;padding:0.5rem;border-radius:12px;border:1px solid rgba(255,255,255,0.08);} div[data-testid=stTabs] button[role=tab]{width:100%;justify-content:flex-start;text-align:left;background:#28292d;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.65rem 0.9rem;color:#f5f5f5;font-size:0.95rem;font-weight:500;transition:all 0.2s ease;} div[data-testid=stTabs] button[role=tab]:hover{background:linear-gradient(90deg,rgba(168,85,247,0.22),rgba(236,72,153,0.22));border-color:rgba(236,72,153,0.55);transform:translateX(3px);} div[data-testid=stTabs] button[role=tab][aria-selected=true]{background:linear-gradient(90deg,rgba(168,85,247,0.48),rgba(236,72,153,0.48));border:1.5px solid #ec4899;box-shadow:0 0 14px rgba(236,72,153,0.30);color:#ffffff;font-weight:700;} div[data-testid=stTabs] div[role=tabpanel]{flex:1;min-width:0;}
+div[data-testid=stTabs]{display:block;} div[data-testid=stTabs] div[role=tablist]{position:fixed;top:145px;left:16px;width:248px;z-index:1000000 !important;display:flex;flex-direction:column;gap:0.35rem;background:#202124;padding:0.5rem;border-radius:12px;border:1px solid rgba(192,132,252,0.35);box-shadow:0 10px 28px rgba(0,0,0,0.75);} div[data-testid=stTabs] button[role=tab]{width:100%;justify-content:flex-start;text-align:left;background:#28292d;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.65rem 0.9rem;color:#f5f5f5;font-size:0.95rem;font-weight:500;transition:all 0.2s ease;} div[data-testid=stTabs] button[role=tab]:hover{background:linear-gradient(90deg,rgba(168,85,247,0.22),rgba(236,72,153,0.22));border-color:rgba(236,72,153,0.55);transform:translateX(3px);} div[data-testid=stTabs] button[role=tab][aria-selected=true]{background:linear-gradient(90deg,rgba(168,85,247,0.48),rgba(236,72,153,0.48));border:1.5px solid #ec4899;box-shadow:0 0 14px rgba(236,72,153,0.30);color:#ffffff;font-weight:700;} div[data-testid=stTabs] div[role=tabpanel]{flex:1;min-width:0;}
     </style>
     """,
     unsafe_allow_html=True,
@@ -516,33 +519,34 @@ MODULES = [
 # Tabs navigation
 
 st.sidebar.divider()
-st.sidebar.subheader("Interactive Filters")
+with st.sidebar.container(height=280):
+    st.subheader("Interactive Filters")
 
-min_date, max_date, all_countries = get_sales_metadata(sales_df)
-date_range = st.sidebar.date_input(
-    "Date Range",
-    value=(min_date, max_date),
-    min_value=min_date,
-    max_value=max_date,
-)
+    min_date, max_date, all_countries = get_sales_metadata(sales_df)
+    date_range = st.date_input(
+        "Date Range",
+        value=(min_date, max_date),
+        min_value=min_date,
+        max_value=max_date,
+    )
 
-if isinstance(date_range, tuple) and len(date_range) == 2:
-    start_date, end_date = date_range
-else:
-    start_date, end_date = min_date, max_date
+    if isinstance(date_range, tuple) and len(date_range) == 2:
+        start_date, end_date = date_range
+    else:
+        start_date, end_date = min_date, max_date
 
-selected_countries = st.sidebar.multiselect(
-    "Countries (leave empty for all)",
-    options=all_countries,
-    default=[],
-)
+    selected_countries = st.multiselect(
+        "Countries (leave empty for all)",
+        options=all_countries,
+        default=[],
+    )
 
-all_segments = sorted(segments_df["Segment"].dropna().unique().tolist())
-selected_segments = st.sidebar.multiselect(
-    "Customer Segments (RFM modules)",
-    options=all_segments,
-    default=all_segments,
-)
+    all_segments = sorted(segments_df["Segment"].dropna().unique().tolist())
+    selected_segments = st.multiselect(
+        "Customer Segments (RFM modules)",
+        options=all_segments,
+        default=all_segments,
+    )
 
 # Apply cached filters to sales_df
 filter_key = (start_date, end_date, tuple(selected_countries))
@@ -720,9 +724,8 @@ with tabs[1]:
 
     with st.expander("View Monthly Summary Table"):
         display_m = monthly[["YearMonth", "Revenue", "Orders", "Units", "Customers", "MoM_Growth_%", "Status"]].copy()
-        st.dataframe(
-            display_m.style.format({"Revenue": f"{CURRENCY_SYMBOL}{{:,.2f}}", "MoM_Growth_%": "{:+.2f}%"}),
-            use_container_width=True,
+        render_dark_table(
+            display_m.style.format({"Revenue": f"{CURRENCY_SYMBOL}{{:,.2f}}", "MoM_Growth_%": "{:+.2f}%"})
         )
 
 
@@ -800,9 +803,8 @@ with tabs[2]:
     st.plotly_chart(fig_ctry, use_container_width=True)
 
     with st.expander("Country Performance Table"):
-        st.dataframe(
-            country_df.style.format({"Revenue": f"{CURRENCY_SYMBOL}{{:,.2f}}", "Share_%": "{:.2f}%"}),
-            use_container_width=True,
+        render_dark_table(
+            country_df.style.format({"Revenue": f"{CURRENCY_SYMBOL}{{:,.2f}}", "Share_%": "{:.2f}%"})
         )
 
 
