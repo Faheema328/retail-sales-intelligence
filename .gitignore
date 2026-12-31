@@ -17,3 +17,7 @@ Thumbs.db
 
 # Local experimental backup
 app_tabs_exp.py
+
+# React frontend build & dependencies
+node_modules/
+experimental_react_app/frontend/dist/
